@@ -8,6 +8,10 @@ export const categories = [
   'Python',
   'YAML',
   'CiviCRM APIv4',
+  'MCP',
+  'LangGraph',
+  'React',
+  'PHP',
   'Games & Entertainment',
   'Unity',
   'C#',
@@ -17,34 +21,88 @@ export const categories = [
 // `categories` lists the project's categories (names from the `categories` list above); `status` is shown on
 // the details page (hidden when not set); `facts` adds more label/value lines under it, e.g.
 // { label: 'Released', value: 'March 2027' } or { label: 'Licence', value: 'Open source' };
-// `link` adds a button next to Follow on the details page ({ label, url }, e.g. a store page);
+// `link` adds a button next to Get in touch on the details page ({ label, url }, e.g. a store page);
 // `ribbon` is a short status note shown over the top of the card image (hidden when not set);
 // `tagline` is the short description under the title on the project card; `summary` replaces the sample paragraph next to
 // the image on the details page; `description` is the long write-up for the Description tab (see
 // data/descriptions/); `icon` is the Font Awesome icon in the card's
-// corner button (default fa-folder-open); `image` is the card picture and `gallery` the details-page pictures;
+// corner button (default fa-folder-open); `image` is the card picture and `gallery` the details-page pictures ({ thumb, full, caption? });
 // `updates` is the Updates tab, newest first ({ date: 'YYYY-MM', text, avatar }); the header's
 // Latest updates dropdown lists every project's updates too.
 const projectData = {
   1: {
     title: 'Movesmith for CiviCRM',
     tagline: 'Spend your day on donors not data entry.',
-    ribbon: 'In active development',
-    categories: ['CRM', 'Python', 'YAML', 'CiviCRM APIv4'],
-    status: 'Under development',
+    ribbon: 'Working pilot',
+    categories: ['CRM', 'Python', 'MCP', 'LangGraph', 'React', 'PHP', 'YAML', 'CiviCRM APIv4'],
+    status: 'Working pilot — full QA run passed, December 2026',
     facts: [{ label: 'Works with', value: 'CiviCRM (APIv4)' }],
     summary:
-      'Movesmith lets fundraising teams work their donor database by asking. Find records, build segments, ' +
-      "see what's outstanding, get the history of a relationship summarised, check totals by campaign — and make " +
-      'the updates that follow, with your approval before anything is written. It knows how fundraising data ' +
-      'actually fits together rather than treating it as generic rows, and it runs on the CRM you already have.',
+      'Movesmith is an assistant that lives inside CiviCRM. Fundraisers ask in plain English — summarise this ' +
+      "donor, what's on my plate, how much have we raised by type — and get answers drawn straight from their own " +
+      'records, with the steps behind each answer shown. When the answer leads to an update, Movesmith prepares it ' +
+      "and waits: nothing is written until you approve it, or open it in CiviCRM's own form and save it yourself. " +
+      'Every request runs as you, with your CiviCRM permissions, so it can never see or do more than you could.',
     description: movesmithDescription,
     icon: 'fa-address-card',
     updates: [
+      {
+        date: '2026-12',
+        text:
+          'Every CRM request now runs as the signed-in user, with their own CiviCRM permissions. Added "Review in CRM", ' +
+          "which opens CiviCRM's own form already filled in. The full 64-case QA run passes.",
+        avatar: '/img/avatars/avatar-11.jpg',
+      },
+      {
+        date: '2026-11',
+        text: 'Assistant panel running inside CiviCRM, with approval cards for every change. First complete QA run against a live CiviCRM.',
+        avatar: '/img/avatars/avatar-19.jpg',
+      },
+      {
+        date: '2026-10',
+        text: 'First working MCP server: CiviCRM tools for contacts, activities and contributions, against a local CiviCRM sandbox.',
+        avatar: '/img/avatars/avatar-14.jpg',
+      },
       { date: '2026-09', text: 'Started building Movesmith for CiviCRM.', avatar: '/img/avatars/avatar-08.jpg' },
     ],
     image: '/img/artesranCiviCRM.png',
-    gallery: [{ thumb: '/img/artesranCiviCRM.png', full: '/img/artesranCiviCRM.png' }],
+    gallery: [
+      {
+        thumb: '/img/movesmith/01-summarise-a-donor-thumb.jpg',
+        full: '/img/movesmith/01-summarise-a-donor.jpg',
+        caption: 'Summarise a donor: the steps taken are shown above the answer.',
+      },
+      {
+        thumb: '/img/movesmith/02-totals-by-type-thumb.jpg',
+        full: '/img/movesmith/02-totals-by-type.jpg',
+        caption: 'Organisation-wide totals: $24,390 across 111 gifts, broken down by type.',
+      },
+      {
+        thumb: '/img/movesmith/03-whats-on-my-plate-thumb.jpg',
+        full: '/img/movesmith/03-whats-on-my-plate.jpg',
+        caption: "What's on my plate: your own open work, overdue and upcoming.",
+      },
+      {
+        thumb: '/img/movesmith/04-confirm-before-changing-thumb.jpg',
+        full: '/img/movesmith/04-confirm-before-changing.jpg',
+        caption: 'Confirm before changing: a card shows exactly what will be written.',
+      },
+      {
+        thumb: '/img/movesmith/05-change-applied-thumb.jpg',
+        full: '/img/movesmith/05-change-applied.jpg',
+        caption: 'Change applied: after Approve, the record behind the panel updates straight away.',
+      },
+      {
+        thumb: '/img/movesmith/06-review-in-crm-before-thumb.jpg',
+        full: '/img/movesmith/06-review-in-crm-before.jpg',
+        caption: 'One sentence instead of five clicks: Movesmith finds the open call and prepares the update.',
+      },
+      {
+        thumb: '/img/movesmith/07-review-in-crm-after-thumb.jpg',
+        full: '/img/movesmith/07-review-in-crm-after.jpg',
+        caption: "Review in CRM: CiviCRM's own form opens, already filled in. Nothing is saved until you press Save.",
+      },
+    ],
   },
   2: {
     title: 'Iron Valkyrie',

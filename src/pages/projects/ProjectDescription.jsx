@@ -1,7 +1,7 @@
 import './ProjectDescription.css';
 
 // Long project write-up for the Description tab: title, subtitle and sections that are either
-// a paragraph (`text`) or a bullet list (`items`, each with a bold `label`). See data/descriptions/.
+// a paragraph (`text`) or a bullet list (`items`, each with an optional bold `label`). See data/descriptions/.
 export default function ProjectDescription({ title, subtitle, sections }) {
   return (
     <div className="project-description">
@@ -14,8 +14,8 @@ export default function ProjectDescription({ title, subtitle, sections }) {
           {section.items && (
             <ul>
               {section.items.map((item) => (
-                <li key={item.label}>
-                  <strong>{item.label}:</strong> {item.text}
+                <li key={item.label ?? item.text}>
+                  {item.label && <strong>{item.label}:</strong>} {item.text}
                 </li>
               ))}
             </ul>

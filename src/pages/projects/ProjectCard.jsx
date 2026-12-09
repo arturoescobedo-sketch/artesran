@@ -7,7 +7,10 @@ export default function ProjectCard({ project }) {
     <div className="col-md-4">
       <article className="panel project-card">
         <div className="project-card__media">
-          <img src={project.image} alt="" />
+          {/* The whole image links to the project, not just the round button. */}
+          <Link to={url} tabIndex={-1} aria-hidden="true">
+            <img src={project.image} alt="" />
+          </Link>
           {project.ribbon && <span className="project-card__ribbon">{project.ribbon}</span>}
           <Link to={url} className="project-card__action" aria-label={`View ${project.title}`}>
             <i className={`fa ${project.icon ?? 'fa-folder-open'}`} />

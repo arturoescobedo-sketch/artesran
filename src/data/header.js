@@ -5,5 +5,5 @@ export const counts = { activeProjects: 2 };
 // `variant` colours the bar: success (green), info (blue), warning (orange), danger (red).
 export const projectProgress = [
   { title: 'Iron Valkyrie', percent: 100, variant: 'success', to: '/projects/2' },
-  { title: 'Movesmith for CiviCRM', percent: 20, variant: 'info', to: '/projects/1' },
+  { title: 'Movesmith for CiviCRM', percent: 60, variant: 'info', to: '/projects/1' },
 ];

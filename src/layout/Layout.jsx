@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import Header from './Header';
 import Sidebar from './Sidebar';
 import { APP_NAME, REPO_URL } from '../brand';
@@ -22,6 +22,13 @@ export default function Layout() {
     mobileQuery.addEventListener('change', onChange);
     return () => mobileQuery.removeEventListener('change', onChange);
   }, []);
+
+  // Going to another page starts at the top (React Router keeps the old scroll position otherwise).
+  // Only the path counts, so changing a filter or page number on the project list doesn't jump.
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   const appClass = ['app', isMobile && 'app--mobile', sidebarOpen && 'app--sidebar-open'].filter(Boolean).join(' ');
 

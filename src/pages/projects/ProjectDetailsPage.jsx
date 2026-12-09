@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { usePageTitle } from '../../brand';
+import { CONTACT_EMAIL, usePageTitle } from '../../brand';
 import ProjectSidebar from './ProjectSidebar';
 import ProjectCard from './ProjectCard';
 import CommentBox from './CommentBox';
@@ -10,7 +10,7 @@ import { formatMonth, projects, sampleDetails } from '../../data/projects';
 import './projects.css';
 
 // Keyed by the project id so the whole page starts fresh when moving between projects
-// (gallery selection, open tab, comment text, Follow state). Don't add per-component keys
+// (gallery selection, open tab, comment text). Don't add per-component keys
 // inside the page for this: sibling components with the same key confuse React.
 export default function ProjectDetailsPage() {
   const { id } = useParams();
@@ -63,7 +63,7 @@ function ProjectDetails({ id }) {
                   </div>
                 ))}
               </div>
-              <FollowButton />
+              <ContactButton project={project} />
               {project.link && (
                 <a className="btn btn-pill btn-info project-link" href={project.link.url} target="_blank" rel="noreferrer">
                   <i className="fa fa-external-link" /> {project.link.label}
@@ -88,24 +88,28 @@ function ProjectDetails({ id }) {
   );
 }
 
-// Follow / Following toggle. Not saved anywhere yet: it resets on reload until there's a backend
-// (or a link, such as a mailing-list sign-up) for it to use.
-function FollowButton() {
-  const [following, setFollowing] = useState(false);
+// Opens the visitor's email app with a message about this project already addressed.
+function ContactButton({ project }) {
+  const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(project.title)}`;
   return (
-    <button className="btn btn-pill btn-primary" type="button" aria-pressed={following} onClick={() => setFollowing((f) => !f)}>
-      <i className={`fa ${following ? 'fa-check' : 'fa-plus'}`} /> {following ? 'Following' : 'Follow'}
-    </button>
+    <a className="btn btn-pill btn-primary" href={href}>
+      <i className="fa fa-envelope" /> Get in touch
+    </a>
   );
 }
 
 // Big image with clickable thumbnails underneath (thumbnails only when there's more than one image).
+// The big image opens full size in a new tab; an image's optional `caption` is shown under it.
 function Gallery({ images }) {
   const [selected, setSelected] = useState(0);
+  const image = images[selected];
   return (
     <>
       <div className="project-gallery__main">
-        <img src={images[selected].full} alt="" />
+        <a href={image.full} target="_blank" rel="noreferrer" title="Open full size">
+          <img src={image.full} alt={image.caption ?? ''} />
+        </a>
+        {image.caption && <p className="project-gallery__caption">{image.caption}</p>}
       </div>
       {images.length > 1 && <div className="project-gallery__thumbs">
         {images.map((img, i) => (
