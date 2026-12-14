@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
+import { projectUrl } from '../../data/projects';
 
 // One tile in the project grid; links to the details page.
 export default function ProjectCard({ project }) {
-  const url = `/projects/${project.id}`;
+  const url = projectUrl(project);
   return (
     <div className="col-md-4">
       <article className="panel project-card">

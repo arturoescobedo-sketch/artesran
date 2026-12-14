@@ -159,6 +159,32 @@
 
 /* ---------- Project details ---------- */
 
+/* Video panel above the details: 16:9, as wide as the page allows. */
+.project-video {
+  max-width: 900px;
+  margin: 0 auto;
+}
+.project-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius);
+}
+.project-video + .project-gallery__caption,
+.project-video__invite {
+  max-width: 900px;
+  margin-right: auto;
+  margin-left: auto;
+}
+.project-video__invite {
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+.project-video__invite a {
+  color: var(--sky);
+}
+
 .project-gallery__main img {
   width: 100%;
   max-height: 640px;
@@ -274,6 +300,13 @@
   justify-content: flex-end;
   border-top: 1px solid #e7ebee;
   background: #f8f7f5;
+}
+
+/* Email address shown after Get in touch is clicked. */
+.contact-address {
+  margin-left: 8px;
+  color: var(--text-strong);
+  user-select: all;
 }
 
 /* Store/website button next to Get in touch on the details page. */

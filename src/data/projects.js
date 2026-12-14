@@ -17,7 +17,8 @@ export const categories = [
   'C#',
 ];
 
-// Project content, keyed by project id. `title`, `categories`, `image` and `gallery` are required.
+// Project content, keyed by project id. `title`, `slug`, `categories`, `image` and `gallery` are required.
+// `slug` is the project's address (/projects/movesmith); the old number address (/projects/1) still works.
 // `categories` lists the project's categories (names from the `categories` list above); `status` is shown on
 // the details page (hidden when not set); `facts` adds more label/value lines under it, e.g.
 // { label: 'Released', value: 'March 2027' } or { label: 'Licence', value: 'Open source' };
@@ -27,11 +28,14 @@ export const categories = [
 // the image on the details page; `description` is the long write-up for the Description tab (see
 // data/descriptions/); `icon` is the Font Awesome icon in the card's
 // corner button (default fa-folder-open); `image` is the card picture and `gallery` the details-page pictures ({ thumb, full, caption? });
+// `video` puts a YouTube video above the details ({ id, title, caption?, invite? }; `id` is the part after watch?v=,
+// `invite` is a sentence that ends with a Get in touch link);
 // `updates` is the Updates tab, newest first ({ date: 'YYYY-MM', text, avatar }); the header's
 // Latest updates dropdown lists every project's updates too.
 const projectData = {
   1: {
     title: 'Movesmith for CiviCRM',
+    slug: 'movesmith',
     tagline: 'Spend your day on donors not data entry.',
     ribbon: 'Working pilot',
     categories: ['CRM', 'Python', 'MCP', 'LangGraph', 'React', 'PHP', 'YAML', 'CiviCRM APIv4'],
@@ -44,6 +48,12 @@ const projectData = {
       "and waits: nothing is written until you approve it, or open it in CiviCRM's own form and save it yourself. " +
       'Every request runs as you, with your CiviCRM permissions, so it can never see or do more than you could.',
     description: movesmithDescription,
+    video: {
+      id: 'BjcchpU5JI0',
+      title: 'Movesmith demo: an AI assistant inside CiviCRM',
+      caption: 'Shown with sample data. Waits shortened.',
+      invite: "Looking for early adopters. If your organization uses CiviCRM and you'd like to try Movesmith,",
+    },
     icon: 'fa-address-card',
     updates: [
       {
@@ -106,6 +116,7 @@ const projectData = {
   },
   2: {
     title: 'Iron Valkyrie',
+    slug: 'iron-valkyrie',
     tagline: 'Available on the App Store',
     ribbon: 'Now on the App Store',
     categories: ['Games & Entertainment', 'Unity', 'C#'],
@@ -142,9 +153,19 @@ const projectData = {
 
 export const projects = Object.entries(projectData).map(([id, project]) => ({ id: Number(id), ...project }));
 
+// A project's details page address.
+export function projectUrl(project) {
+  return `/projects/${project.slug}`;
+}
+
+// The project a /projects/:id address points to, by slug or by number.
+export function findProject(idOrSlug) {
+  return projects.find((p) => p.slug === idOrSlug || String(p.id) === idOrSlug);
+}
+
 // Every project's updates, newest first, for the header dropdown.
 export const latestUpdates = projects
-  .flatMap((p) => (p.updates ?? []).map((u) => ({ ...u, project: p.title, to: `/projects/${p.id}` })))
+  .flatMap((p) => (p.updates ?? []).map((u) => ({ ...u, project: p.title, to: projectUrl(p) })))
   .sort((a, b) => b.date.localeCompare(a.date));
 
 // '2026-10' -> 'Oct 2026'.

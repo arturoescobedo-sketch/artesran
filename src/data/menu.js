@@ -13,8 +13,8 @@ export const sidebarMenu = [
     badge: { text: 2, className: 'label-success' },
     children: [
       { label: 'Project List', path: '/projects', end: true },
-      // No project is picked from the menu, so it opens the first sample project.
-      { label: 'Details View', path: '/projects/1', match: '/projects/:id' },
+      // No project is picked from the menu, so it opens Movesmith.
+      { label: 'Details View', path: '/projects/movesmith', match: '/projects/:id' },
     ],
   },
 ];

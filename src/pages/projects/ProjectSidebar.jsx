@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { categories, featuredIds, projects } from '../../data/projects';
+import { categories, featuredIds, projects, projectUrl } from '../../data/projects';
 import { projectsUrl, useProjectFilters } from './filters';
 
 const featured = featuredIds.map((id) => projects.find((p) => p.id === id)).filter(Boolean);
@@ -74,7 +74,7 @@ export function FeaturedPanel({ title = 'Featured', items }) {
       <div className="panel-body">
         <div className="featured-list">
           {items.map((project) => {
-            const url = `/projects/${project.id}`;
+            const url = projectUrl(project);
             return (
               <article className="featured-item" key={project.id}>
                 <Link to={url} className="featured-item__thumb" tabIndex={-1} aria-hidden="true">

@@ -6,7 +6,7 @@ import ProjectCard from './ProjectCard';
 import CommentBox from './CommentBox';
 import ProjectDescription from './ProjectDescription';
 import { projectsUrl } from './filters';
-import { formatMonth, projects, sampleDetails } from '../../data/projects';
+import { findProject, formatMonth, projects, projectUrl, sampleDetails } from '../../data/projects';
 import './projects.css';
 
 // Keyed by the project id so the whole page starts fresh when moving between projects
@@ -18,11 +18,13 @@ export default function ProjectDetailsPage() {
 }
 
 function ProjectDetails({ id }) {
-  const project = projects.find((p) => String(p.id) === id);
+  const project = findProject(id);
 
   usePageTitle(project?.title);
 
   if (!project) return <Navigate to="/projects" replace />;
+  // Old number addresses (/projects/1) move to the named one (/projects/movesmith).
+  if (id !== project.slug) return <Navigate to={projectUrl(project)} replace />;
 
   const details = sampleDetails;
   const related = projects.filter((p) => p.id !== project.id).slice(0, 3);
@@ -31,6 +33,7 @@ function ProjectDetails({ id }) {
     <div className="row">
       <ProjectSidebar />
       <div className="col-md-9">
+        {project.video && <ProjectVideo project={project} />}
         <section className="panel">
           <div className="panel-body">
             <div className="row">
@@ -88,13 +91,60 @@ function ProjectDetails({ id }) {
   );
 }
 
-// Opens the visitor's email app with a message about this project already addressed.
+// Email link with a message about this project already addressed.
+function contactHref(project) {
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(project.title)}`;
+}
+
+// Opens the visitor's email app with a message about this project already addressed. Many visitors have no
+// email app set up (webmail only), so the click also copies the address and shows it beside the button.
 function ContactButton({ project }) {
-  const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(project.title)}`;
+  const [shown, setShown] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const reveal = () => {
+    setShown(true);
+    navigator.clipboard?.writeText(CONTACT_EMAIL).then(() => setCopied(true), () => {});
+  };
   return (
-    <a className="btn btn-pill btn-primary" href={href}>
-      <i className="fa fa-envelope" /> Get in touch
-    </a>
+    <>
+      <a className="btn btn-pill btn-primary" href={contactHref(project)} onClick={reveal}>
+        <i className="fa fa-envelope" /> Get in touch
+      </a>
+      {shown && (
+        <span className="contact-address">
+          {CONTACT_EMAIL}
+          {copied && <small> (copied)</small>}
+        </span>
+      )}
+    </>
+  );
+}
+
+// Full-width YouTube video at the top of the page, with an optional caption and Get in touch line under it.
+// youtube-nocookie.com doesn't set YouTube cookies until the visitor presses play.
+function ProjectVideo({ project }) {
+  const { id, title, caption, invite } = project.video;
+  return (
+    <section className="panel">
+      <div className="panel-body">
+        <div className="project-video">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${id}?rel=0`}
+            title={title}
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+          />
+        </div>
+        {caption && <p className="project-gallery__caption">{caption}</p>}
+        {invite && (
+          <p className="project-video__invite">
+            {invite} get in touch at <a href={contactHref(project)}>{CONTACT_EMAIL}</a>.
+          </p>
+        )}
+      </div>
+    </section>
   );
 }
 
