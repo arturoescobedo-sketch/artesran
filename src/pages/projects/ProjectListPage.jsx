@@ -28,6 +28,14 @@ export default function ProjectListPage() {
                 ))}
               </select>
             </div>
+            {/* The sidebar that shows the filters is hidden on phones, so say what's filtered here too. */}
+            {(filters.category || filters.q) && (
+              <div className="project-toolbar__active">
+                Filtered by {[filters.category, filters.q && `"${filters.q}"`].filter(Boolean).join(' and ')}
+                {' · '}
+                <Link to="/projects">Clear</Link>
+              </div>
+            )}
             <Pagination filters={filters} page={result.page} totalPages={result.totalPages} />
           </div>
         </section>

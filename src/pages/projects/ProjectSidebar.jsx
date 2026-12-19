@@ -5,10 +5,11 @@ import { projectsUrl, useProjectFilters } from './filters';
 const featured = featuredIds.map((id) => projects.find((p) => p.id === id)).filter(Boolean);
 
 // Left column shared by the list and details pages. Each panel is also exported on its own.
+// Hidden where it would stack above the page (phones, small tablets); see .project-sidebar in projects.css.
 export default function ProjectSidebar() {
   const [filters, setFilters] = useProjectFilters();
   return (
-    <div className="col-md-3">
+    <div className="col-md-3 project-sidebar">
       <SearchPanel value={filters.q} onSearch={(q) => setFilters({ q })} />
       <CategoryPanel filters={filters} />
       <FeaturedPanel items={featured} />

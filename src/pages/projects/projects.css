@@ -27,6 +27,16 @@
 .project-toolbar__pages {
   margin: 0;
 }
+.project-toolbar__active a {
+  color: var(--sky);
+}
+
+/* Search, filters and featured stack above the page below md; with two projects they only get in the way. */
+@media (max-width: 991px) {
+  .project-sidebar {
+    display: none;
+  }
+}
 
 /* ---------- Project cards ---------- */
 
