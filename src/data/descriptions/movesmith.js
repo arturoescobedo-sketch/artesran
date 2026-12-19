@@ -10,12 +10,24 @@ export default {
       text:
         'Movesmith adds an AI assistant panel to CiviCRM, the open-source CRM used by nonprofits worldwide. It sits ' +
         "beside whatever record you're viewing, knows which contact is on screen, and answers questions about that " +
-        'donor or about the whole organisation. It was built for fundraisers, so it understands how gifts, pledges, ' +
+        'donor or about the whole organization. It was built for fundraisers, so it understands how gifts, pledges, ' +
         'memberships, activities and relationships connect, rather than treating the CRM as generic tables.',
     },
     {
       heading: 'What it does',
       items: [
+        {
+          label: 'Briefs you on a donor',
+          text:
+            'Ask "How should I approach this donor?" and it sums up their giving, conversations and notes, then suggests ' +
+            'at most two next steps. Sometimes the advice is to wait.',
+        },
+        {
+          label: 'Checks its advice before you see it',
+          text:
+            'Is this a contact method the donor accepts? Is the date a working day? Is there a real record behind it? ' +
+            "If not, the step isn't shown. It never suggests how much to ask for; that stays with you.",
+        },
         {
           label: 'Answers questions from live data',
           text:
@@ -25,6 +37,16 @@ export default {
         {
           label: 'Shows its working',
           text: 'Each lookup appears above the answer, so a user can see where a number came from.',
+        },
+        {
+          label: 'Opens the record you ask for',
+          text: "\"Open Lucinda Farrow\" takes CiviCRM to her page. It won't move you away from a form you haven't saved.",
+        },
+        {
+          label: "Doesn't claim what it didn't do",
+          text:
+            "Before a reply is shown, it is checked against what really happened. It can't say it opened a record " +
+            'unless it did.',
         },
         {
           label: 'Knows whose work it is',
@@ -90,7 +112,7 @@ export default {
     {
       heading: 'Quality',
       items: [
-        { text: 'About 1,500 automated tests, run on Linux and Windows on every pull request.' },
+        { text: 'More than 1,900 automated tests, run on Linux and Windows on every pull request.' },
         {
           text:
             'A 64-case manual QA runbook, run end to end against a live CiviCRM, including tests as a view-only user and ' +
@@ -106,8 +128,8 @@ export default {
     {
       heading: 'Screenshots',
       items: [
-        { label: 'Summarise a donor', text: "Ask about the record you're on; the steps taken are shown above the answer." },
-        { label: 'Organisation-wide totals', text: '$24,390 across 111 gifts, broken down by type.' },
+        { label: 'Summarize a donor', text: "Ask about the record you're on; the steps taken are shown above the answer." },
+        { label: 'Organization-wide totals', text: '$24,390 across 111 gifts, broken down by type.' },
         { label: "What's on my plate", text: 'Your own open work, overdue and upcoming, each person linked to their record.' },
         { label: 'Confirm before changing', text: 'A card shows exactly what will be written.' },
         { label: 'Change applied', text: 'After Approve, the record behind the panel updates straight away.' },

@@ -33,7 +33,7 @@ function ProjectDetails({ id }) {
     <div className="row">
       <ProjectSidebar />
       <div className="col-md-9">
-        {project.video && <ProjectVideo project={project} />}
+        {project.videos && <ProjectVideos project={project} />}
         <section className="panel">
           <div className="panel-body">
             <div className="row">
@@ -120,27 +120,31 @@ function ContactButton({ project }) {
   );
 }
 
-// Full-width YouTube video at the top of the page, with an optional caption and Get in touch line under it.
-// youtube-nocookie.com doesn't set YouTube cookies until the visitor presses play.
-function ProjectVideo({ project }) {
-  const { id, title, caption, invite } = project.video;
+// Full-width YouTube videos at the top of the page, each with an optional heading above and caption under,
+// then the project's Get in touch line. youtube-nocookie.com doesn't set YouTube cookies until the visitor presses play.
+function ProjectVideos({ project }) {
+  const { invite } = project;
   return (
     <section className="panel">
       <div className="panel-body">
-        <div className="project-video">
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${id}?rel=0`}
-            title={title}
-            loading="lazy"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allow="encrypted-media; picture-in-picture; fullscreen"
-            allowFullScreen
-          />
-        </div>
-        {caption && <p className="project-gallery__caption">{caption}</p>}
+        {project.videos.map(({ id, title, heading, caption }) => (
+          <div className="project-video" key={id}>
+            {heading && <h4 className="project-video__heading">{heading}</h4>}
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${id}?rel=0`}
+              title={title}
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="encrypted-media; picture-in-picture; fullscreen"
+              allowFullScreen
+            />
+            {caption && <p className="project-gallery__caption">{caption}</p>}
+          </div>
+        ))}
         {invite && (
           <p className="project-video__invite">
-            {invite} get in touch at <a href={contactHref(project)}>{CONTACT_EMAIL}</a>.
+            <strong>{invite.lead}</strong> {invite.text} Get in touch at{' '}
+            <a href={contactHref(project)}>{CONTACT_EMAIL}</a>.
           </p>
         )}
       </div>

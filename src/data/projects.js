@@ -28,8 +28,11 @@ export const categories = [
 // the image on the details page; `description` is the long write-up for the Description tab (see
 // data/descriptions/); `icon` is the Font Awesome icon in the card's
 // corner button (default fa-folder-open); `image` is the card picture and `gallery` the details-page pictures ({ thumb, full, caption? });
-// `video` puts a YouTube video above the details ({ id, title, caption?, invite? }; `id` is the part after watch?v=,
-// `invite` is a sentence that ends with a Get in touch link);
+// `videos` are YouTube videos above the details, in order ({ id, title, heading?, caption? }; `id` is the part
+// after watch?v=, `title` is for screen readers, `heading` is the bold line above it and `caption` the line under it);
+// `invite` is a line under the videos that ends with Get in touch and the email address ({ lead, text }; `lead` is bold);
+// `preview` is what a link to the page shows when pasted into a chat ({ title, description, image }; written into
+// dist/projects/<slug>.html at build time, see vite.config.js);
 // `updates` is the Updates tab, newest first ({ date: 'YYYY-MM', text, avatar }); the header's
 // Latest updates dropdown lists every project's updates too.
 const projectData = {
@@ -40,22 +43,50 @@ const projectData = {
     ribbon: 'Working pilot',
     categories: ['CRM', 'Python', 'MCP', 'LangGraph', 'React', 'PHP', 'YAML', 'CiviCRM APIv4'],
     status: 'Working pilot — full QA run passed, December 2026',
-    facts: [{ label: 'Works with', value: 'CiviCRM (APIv4)' }],
+    facts: [
+      { label: 'Works with', value: 'CiviCRM Standalone, tested on 6.18. WordPress and Drupal are not tested yet.' },
+    ],
     summary:
-      'Movesmith is an assistant that lives inside CiviCRM. Fundraisers ask in plain English — summarise this ' +
-      "donor, what's on my plate, how much have we raised by type — and get answers drawn straight from their own " +
-      'records, with the steps behind each answer shown. When the answer leads to an update, Movesmith prepares it ' +
-      "and waits: nothing is written until you approve it, or open it in CiviCRM's own form and save it yourself. " +
-      'Every request runs as you, with your CiviCRM permissions, so it can never see or do more than you could.',
+      'Movesmith is an assistant that lives inside CiviCRM. Fundraisers ask in plain English: how should I approach ' +
+      "this donor, what's on my plate, how much have we raised by type? The answers come from their own records, " +
+      'with the steps behind each one shown. When an answer leads to an update, Movesmith prepares it and waits. ' +
+      "Nothing is written until you approve it, or open it in CiviCRM's own form and save it yourself. Every request " +
+      'runs as you, with your CiviCRM permissions, so it can never see or do more than you could.',
     description: movesmithDescription,
-    video: {
-      id: 'BjcchpU5JI0',
-      title: 'Movesmith demo: an AI assistant inside CiviCRM',
-      caption: 'Shown with sample data. Waits shortened.',
-      invite: "Looking for early adopters. If your organization uses CiviCRM and you'd like to try Movesmith,",
+    videos: [
+      {
+        id: '3hSNkWJ3-_8',
+        title: 'Movesmith demo: deciding what to do next with a donor',
+        heading: 'New: know what to do next with a donor',
+        caption:
+          "Movesmith reads a donor's record, suggests the next step, shows which record that step is based on, and " +
+          'schedules the call once you approve it. All donors shown are fictional.',
+      },
+      {
+        id: 'BjcchpU5JI0',
+        title: 'Movesmith demo: an AI assistant inside CiviCRM',
+        heading: 'Updating records, with your approval on every change',
+        caption: 'Shown with sample data. Waits shortened.',
+      },
+    ],
+    invite: {
+      lead: 'Looking for three organizations to try Movesmith.',
+      text: "I'll set it up for free on a test copy of your CiviCRM.",
+    },
+    preview: {
+      title: 'Movesmith: an AI assistant inside CiviCRM',
+      description: "Know what to do next with every donor, and approve every change before it's saved.",
+      image: 'https://artesran.com/img/movesmith/01-summarise-a-donor.jpg',
     },
     icon: 'fa-address-card',
     updates: [
+      {
+        date: '2026-12',
+        text:
+          'Movesmith can brief you on a donor and suggest the next step, with each step checked before you see it. ' +
+          'It can also open a record when you ask. New video: How Should I Approach This Donor?',
+        avatar: '/img/avatars/avatar-03.jpg',
+      },
       {
         date: '2026-12',
         text:
@@ -80,12 +111,12 @@ const projectData = {
       {
         thumb: '/img/movesmith/01-summarise-a-donor-thumb.jpg',
         full: '/img/movesmith/01-summarise-a-donor.jpg',
-        caption: 'Summarise a donor: the steps taken are shown above the answer.',
+        caption: 'Summarize a donor: the steps taken are shown above the answer.',
       },
       {
         thumb: '/img/movesmith/02-totals-by-type-thumb.jpg',
         full: '/img/movesmith/02-totals-by-type.jpg',
-        caption: 'Organisation-wide totals: $24,390 across 111 gifts, broken down by type.',
+        caption: 'Organization-wide totals: $24,390 across 111 gifts, broken down by type.',
       },
       {
         thumb: '/img/movesmith/03-whats-on-my-plate-thumb.jpg',

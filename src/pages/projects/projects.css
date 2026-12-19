@@ -159,10 +159,16 @@
 
 /* ---------- Project details ---------- */
 
-/* Video panel above the details: 16:9, as wide as the page allows. */
-.project-video {
+/* Video panel above the details: 16:9 videos, one under another, as wide as the page allows. */
+.project-video,
+.project-video__invite {
   max-width: 900px;
-  margin: 0 auto;
+  margin: 0 auto 25px;
+}
+.project-video__heading {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 600;
 }
 .project-video iframe {
   display: block;
@@ -171,14 +177,7 @@
   border: 0;
   border-radius: var(--radius);
 }
-.project-video + .project-gallery__caption,
 .project-video__invite {
-  max-width: 900px;
-  margin-right: auto;
-  margin-left: auto;
-}
-.project-video__invite {
-  margin-top: 6px;
   margin-bottom: 0;
 }
 .project-video__invite a {
