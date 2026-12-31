@@ -73,7 +73,7 @@ const projectData = {
         date: '2026-12',
         text:
           'Every CRM request now runs as the signed-in user, with their own CiviCRM permissions. Added "Review in CRM", ' +
-          "which opens CiviCRM's own form already filled in. The full 64-case QA run passes.",
+          "which opens CiviCRM's own form already filled in.",
         avatar: '/img/avatars/avatar-11.jpg',
       },
       {
