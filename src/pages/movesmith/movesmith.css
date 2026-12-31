@@ -1,0 +1,296 @@
+/* Movesmith page: its own light, one-column look, in the colours of the Movesmith videos. */
+
+.ms-page {
+  --ms-dark: #0f2f4f; /* headings, top band */
+  --ms-button: #1261a0;
+  --ms-light: #8cc4f0;
+  --ms-tint: #f3f7fb; /* alternate section background */
+  --ms-text: #33414f;
+
+  min-height: 100vh;
+  background: #fff;
+  color: var(--ms-text);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.ms-page h1,
+.ms-page h2,
+.ms-page h3 {
+  color: var(--ms-dark);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.ms-page h2 {
+  margin: 0 0 20px;
+  font-size: 28px;
+}
+.ms-page h3 {
+  margin: 18px 0 8px;
+  font-size: 20px;
+}
+.ms-page p {
+  margin: 0 0 16px;
+}
+.ms-page a {
+  color: var(--ms-button);
+}
+
+.ms-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.ms-narrow {
+  max-width: 760px;
+}
+
+/* ---------- Header ---------- */
+
+.ms-header {
+  background: var(--ms-dark);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.ms-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.ms-page .ms-header__brand {
+  color: #fff;
+  font-size: 18px;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+.ms-page .ms-header__back {
+  color: var(--ms-light);
+  font-size: 15px;
+}
+.ms-page .ms-header__back:hover {
+  color: #fff;
+}
+
+/* ---------- Top band ---------- */
+
+.ms-top {
+  padding: 64px 0 72px;
+  background: var(--ms-dark);
+  color: #fff;
+}
+.ms-top__eyebrow {
+  color: var(--ms-light);
+  font-size: 18px;
+  font-weight: 600;
+}
+.ms-page .ms-top__heading {
+  margin: 0 0 20px;
+  color: #fff;
+  font-size: 48px;
+}
+.ms-top__text {
+  font-size: 19px;
+}
+
+.ms-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+.ms-page .ms-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 2px solid var(--ms-button);
+  border-radius: 6px;
+  background: var(--ms-button);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ms-page .ms-btn:hover,
+.ms-page .ms-btn:focus {
+  border-color: #0d4c7f;
+  background: #0d4c7f;
+}
+.ms-page .ms-btn--outline {
+  border-color: var(--ms-light);
+  background: transparent;
+  color: #fff;
+}
+.ms-page .ms-btn--outline:hover,
+.ms-page .ms-btn--outline:focus {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+.ms-address {
+  margin-left: 4px;
+  user-select: all;
+}
+.ms-top .ms-address {
+  color: var(--ms-light);
+}
+
+/* ---------- Sections ---------- */
+
+.ms-section {
+  padding: 64px 0;
+}
+.ms-section--tint {
+  background: var(--ms-tint);
+}
+#guide {
+  scroll-margin-top: 16px;
+}
+
+/* Videos: 16:9 with the caption under. */
+.ms-video {
+  margin: 0;
+}
+.ms-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(15, 47, 79, 0.15);
+}
+.ms-video figcaption {
+  margin-top: 12px;
+  font-size: 16px;
+}
+.ms-video figcaption strong {
+  color: var(--ms-dark);
+}
+.ms-video-main {
+  max-width: 940px;
+}
+.ms-videos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+/* Three benefit cards; the pictures are tall phone-shaped panels. */
+.ms-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.ms-card img,
+.ms-split img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #dde5ee;
+  border-radius: 10px;
+  background: #fff;
+}
+
+/* Picture beside the list. */
+.ms-split {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.ms-list {
+  margin: 0;
+  padding-left: 20px;
+}
+.ms-list li {
+  margin-bottom: 12px;
+}
+.ms-list strong {
+  color: var(--ms-dark);
+}
+
+/* Works with / models / languages / status. */
+.ms-facts {
+  margin: 28px 0 0;
+  border-top: 1px solid #dde5ee;
+}
+.ms-facts > div {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #dde5ee;
+}
+.ms-facts dt {
+  color: var(--ms-dark);
+  font-weight: 700;
+}
+.ms-facts dd {
+  margin: 0;
+}
+
+.ms-try {
+  text-align: center;
+}
+.ms-try .ms-narrow {
+  max-width: 640px;
+}
+
+/* Developer notes: smaller, closed until clicked. */
+.ms-dev {
+  padding-top: 0;
+  font-size: 16px;
+}
+.ms-dev details {
+  padding: 16px 20px;
+  border: 1px solid #dde5ee;
+  border-radius: 8px;
+}
+.ms-dev summary {
+  color: var(--ms-dark);
+  font-weight: 700;
+  cursor: pointer;
+}
+.ms-dev details[open] summary {
+  margin-bottom: 14px;
+}
+
+.ms-footer {
+  padding: 20px 0;
+  background: var(--ms-dark);
+  color: var(--ms-light);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ---------- Phones and small tablets ---------- */
+
+@media (max-width: 800px) {
+  .ms-cards,
+  .ms-videos,
+  .ms-split {
+    grid-template-columns: 1fr;
+  }
+  .ms-card,
+  .ms-split img {
+    max-width: 360px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .ms-top {
+    padding: 44px 0 52px;
+  }
+  .ms-page .ms-top__heading {
+    font-size: 34px;
+  }
+  .ms-section {
+    padding: 44px 0;
+  }
+  .ms-page h2 {
+    font-size: 24px;
+  }
+  .ms-facts > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}

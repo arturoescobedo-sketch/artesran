@@ -1,6 +1,5 @@
 // Project data for the list and details pages. Replace with API calls once they exist.
 import ironValkyrieDescription from './descriptions/ironValkyrie';
-import movesmithDescription from './descriptions/movesmith';
 
 // Categories shown in the sidebar.
 export const categories = [
@@ -17,7 +16,8 @@ export const categories = [
   'C#',
 ];
 
-// Project content, keyed by project id. `title`, `slug`, `categories`, `image` and `gallery` are required.
+// Project content, keyed by project id. `title`, `slug`, `categories`, `image` and `gallery` are required
+// (`gallery` only for projects shown on the shared details page; Movesmith has its own page, see App.jsx).
 // `slug` is the project's address (/projects/movesmith); the old number address (/projects/1) still works.
 // `categories` lists the project's categories (names from the `categories` list above); `status` is shown on
 // the details page (hidden when not set); `facts` adds more label/value lines under it, e.g.
@@ -31,7 +31,8 @@ export const categories = [
 // `videos` are YouTube videos above the details, in order ({ id, title, heading?, caption? }; `id` is the part
 // after watch?v=, `title` is for screen readers, `heading` is the bold line above it and `caption` the line under it);
 // `invite` is a line under the videos that ends with Get in touch and the email address ({ lead, text }; `lead` is bold);
-// `preview` is what a link to the page shows when pasted into a chat ({ title, description, image }; written into
+// `preview` is what a link to the page shows when pasted into a chat, and the page's title and description
+// ({ title, description, image, width?, height? }; `width`/`height` are the image's size in pixels; written into
 // dist/projects/<slug>.html at build time, see vite.config.js);
 // `updates` is the Updates tab, newest first ({ date: 'YYYY-MM', text, avatar }); the header's
 // Latest updates dropdown lists every project's updates too.
@@ -42,44 +43,25 @@ const projectData = {
     tagline: 'Spend your day on donors not data entry.',
     ribbon: 'Working pilot',
     categories: ['CRM', 'Python', 'MCP', 'LangGraph', 'React', 'PHP', 'YAML', 'CiviCRM APIv4'],
-    status: 'Working pilot — full QA run passed, December 2026',
-    facts: [
-      { label: 'Works with', value: 'CiviCRM Standalone, tested on 6.18. WordPress and Drupal are not tested yet.' },
-    ],
-    summary:
-      'Movesmith is an assistant that lives inside CiviCRM. Fundraisers ask in plain English: how should I approach ' +
-      "this donor, what's on my plate, how much have we raised by type? The answers come from their own records, " +
-      'with the steps behind each one shown. When an answer leads to an update, Movesmith prepares it and waits. ' +
-      "Nothing is written until you approve it, or open it in CiviCRM's own form and save it yourself. Every request " +
-      'runs as you, with your CiviCRM permissions, so it can never see or do more than you could.',
-    description: movesmithDescription,
-    videos: [
-      {
-        id: '3hSNkWJ3-_8',
-        title: 'Movesmith demo: deciding what to do next with a donor',
-        heading: 'New: know what to do next with a donor',
-        caption:
-          "Movesmith reads a donor's record, suggests the next step, shows which record that step is based on, and " +
-          'schedules the call once you approve it. All donors shown are fictional.',
-      },
-      {
-        id: 'BjcchpU5JI0',
-        title: 'Movesmith demo: an AI assistant inside CiviCRM',
-        heading: 'Updating records, with your approval on every change',
-        caption: 'Shown with sample data. Waits shortened.',
-      },
-    ],
-    invite: {
-      lead: 'Looking for three organizations to try Movesmith.',
-      text: "I'll set it up for free on a test copy of your CiviCRM.",
-    },
+    // Has its own page (pages/movesmith/), so no details-page fields here.
     preview: {
-      title: 'Movesmith: an AI assistant inside CiviCRM',
-      description: "Know what to do next with every donor, and approve every change before it's saved.",
-      image: 'https://artesran.com/img/movesmith/01-summarise-a-donor.jpg',
+      title: 'Movesmith: an AI assistant for CiviCRM',
+      description:
+        'Ask about your donors in your own words, inside CiviCRM. Movesmith finds the answer in your records, and ' +
+        'nothing is saved until you approve it.',
+      image: 'https://artesran.com/img/movesmith/share.png',
+      width: 1200,
+      height: 630,
     },
     icon: 'fa-address-card',
     updates: [
+      {
+        date: '2026-12',
+        text:
+          'Three new videos, a guide with pictures, a menu of ready-made questions, a list of gifts with no thank-you, ' +
+          'and a panel in French. Now tested on Drupal too.',
+        avatar: '/img/avatars/avatar-14.jpg',
+      },
       {
         date: '2026-12',
         text:
@@ -107,43 +89,6 @@ const projectData = {
       { date: '2026-09', text: 'Started building Movesmith for CiviCRM.', avatar: '/img/avatars/avatar-08.jpg' },
     ],
     image: '/img/artesranCiviCRM.png',
-    gallery: [
-      {
-        thumb: '/img/movesmith/01-summarise-a-donor-thumb.jpg',
-        full: '/img/movesmith/01-summarise-a-donor.jpg',
-        caption: 'Summarize a donor: the steps taken are shown above the answer.',
-      },
-      {
-        thumb: '/img/movesmith/02-totals-by-type-thumb.jpg',
-        full: '/img/movesmith/02-totals-by-type.jpg',
-        caption: 'Organization-wide totals: $24,390 across 111 gifts, broken down by type.',
-      },
-      {
-        thumb: '/img/movesmith/03-whats-on-my-plate-thumb.jpg',
-        full: '/img/movesmith/03-whats-on-my-plate.jpg',
-        caption: "What's on my plate: your own open work, overdue and upcoming.",
-      },
-      {
-        thumb: '/img/movesmith/04-confirm-before-changing-thumb.jpg',
-        full: '/img/movesmith/04-confirm-before-changing.jpg',
-        caption: 'Confirm before changing: a card shows exactly what will be written.',
-      },
-      {
-        thumb: '/img/movesmith/05-change-applied-thumb.jpg',
-        full: '/img/movesmith/05-change-applied.jpg',
-        caption: 'Change applied: after Approve, the record behind the panel updates straight away.',
-      },
-      {
-        thumb: '/img/movesmith/06-review-in-crm-before-thumb.jpg',
-        full: '/img/movesmith/06-review-in-crm-before.jpg',
-        caption: 'One sentence instead of five clicks: Movesmith finds the open call and prepares the update.',
-      },
-      {
-        thumb: '/img/movesmith/07-review-in-crm-after-thumb.jpg',
-        full: '/img/movesmith/07-review-in-crm-after.jpg',
-        caption: "Review in CRM: CiviCRM's own form opens, already filled in. Nothing is saved until you press Save.",
-      },
-    ],
   },
   2: {
     title: 'Iron Valkyrie',
