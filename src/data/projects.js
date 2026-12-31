@@ -41,7 +41,7 @@ const projectData = {
     title: 'Movesmith for CiviCRM',
     slug: 'movesmith',
     tagline: 'Spend your day on donors not data entry.',
-    ribbon: 'Working pilot',
+    ribbon: 'Early version',
     categories: ['CRM', 'Python', 'MCP', 'LangGraph', 'React', 'PHP', 'YAML', 'CiviCRM APIv4'],
     // Has its own page (pages/movesmith/), so no details-page fields here.
     preview: {
